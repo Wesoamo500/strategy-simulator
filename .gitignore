@@ -1,0 +1,8 @@
+.env
+.venv
+.qodo
+runs.db
+__pycache__/
+.test-artifacts
+.test-tmp
+.vscode

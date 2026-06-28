@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap');
+@import 'tailwindcss';
+:root {
+  --surface: #041710;
+  --surface-dim: #041710;
+  --surface-bright: #293d35;
+  --surface-container-lowest: #01110b;
+  --surface-container-low: #0b1f18;
+  --surface-container: #10231c;
+  --surface-container-high: #1a2e26;
+  --surface-container-highest: #253931;
+  --on-surface: #d1e8dc;
+  --on-surface-variant: #c1c8c2;
+  --outline: #8b938d;
+  --outline-variant: #414844;
+  --primary: #a5d0b9;
+  --primary-container: #1b4332;
+  --secondary: #95d4b3;
+  --secondary-container: #12533a;
+  --tertiary: #e9c400;
+  --on-tertiary: #3b2f00;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --field-white: #f8f9fa;
+  --replay-red: #d90429;
+  --success-glow: #40916c;
+  --border-muted: #2d6a4f33;
+  --surface-elevated: #122b22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  color: var(--field-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background dot grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border-muted) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Oswald', sans-serif;
+}
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Status glow effects */
+.glow-success {
+  box-shadow: 0 0 8px 2px var(--success-glow);
+}
+.glow-error {
+  box-shadow: 0 0 8px 2px var(--replay-red);
+}
+.glow-running {
+  box-shadow: 0 0 8px 2px var(--tertiary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 4px;
+}
+
+/* Pulse animation for running state */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
